@@ -1,0 +1,33 @@
+html:has(#envelope-intro[open]) {overflow:hidden;overscroll-behavior:none}
+#envelope-intro {
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;color:#51323e;
+  overflow:hidden;overscroll-behavior:contain;
+  font-family:'Love Is Script','Comic Sans MS',cursive;font-style:italic;
+}
+#envelope-intro::backdrop {background:transparent}
+.envelope-paper {position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff5e8,#ffe3ec 82%)}
+.envelope-paper::before {
+  content:"";position:absolute;inset:0;margin:auto;max-width:460px;
+  background:url(../quest-01/background.svg) center / cover no-repeat;opacity:.46;
+}
+.envelope-layout {position:relative;width:min(100%,390px);height:100%;margin:auto;display:grid;place-items:center}
+#envelope-title,.envelope-instructions {position:absolute;left:8px;right:8px;text-align:center;margin:0}
+#envelope-title {bottom:calc(50% + min(33vw,145px));font-size:clamp(28px,8vw,39px);transform:rotate(-3deg)}
+#envelope-title span,.envelope-meter {color:#b43d6a}
+.envelope-instructions {top:calc(50% + min(32vw,136px));color:#814d61;font-size:17px}
+#envelope-hint {margin:0}
+.envelope-meter {margin:9px 0;font:22px/1.2 Georgia,serif;letter-spacing:2px}
+.envelope-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.envelope-drop {width:min(94%,365px,80svh)}
+.envelope-button {display:block;width:100%;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.envelope-button:focus {outline:none}
+.keyboard-input .envelope-button:focus-visible {outline:2px dashed #b6567a;outline-offset:6px}
+.envelope-art {display:block;width:100%;overflow:visible}
+.envelope-flap {transform-box:view-box;transform-origin:180px 29px}
+.envelope-flyer {overflow:visible;pointer-events:none}
+@media (max-height:420px) {
+  #envelope-title {bottom:auto;top:3%;font-size:23px}
+  .envelope-instructions {top:auto;bottom:2%;font-size:14px}
+  .envelope-meter {margin:1px}
+}

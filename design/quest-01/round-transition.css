@@ -1,0 +1,4 @@
+.success-transition{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:auto;touch-action:none;overscroll-behavior:none;isolation:isolate;opacity:.9}
+.success-transition__veil{position:absolute;inset:0;background:#ffe4ee;opacity:0}
+.success-transition__cloud{position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,#ffe4ee 0%,#ffe4ee 72%,rgba(255,228,238,.72) 84%,rgba(255,228,238,0) 100%);opacity:0;transform-origin:center}
+.success-transition__mote{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(closest-side,#fff0f5 45%,rgba(255,240,245,0) 100%);opacity:0;transform-origin:center}

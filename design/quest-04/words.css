@@ -1,0 +1,74 @@
+:root {
+  --font: 'Love Is Script', 'Comic Sans MS', cursive;
+  --ink: #51343f;
+  --berry: #9c365d;
+}
+body {font-family:var(--font);font-style:italic;color:var(--ink)}
+button, a {font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button {cursor:pointer;color:inherit}
+button:disabled {cursor:default}
+button:focus-visible, a:focus-visible {outline:3px solid #aa395f;outline-offset:3px}
+#screen {
+  position:relative;isolation:isolate;max-width:390px;min-height:100svh;margin:auto;
+  padding:15px 18px 26px;background:#ffe4ec;overflow:hidden;
+}
+#screen::before {
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background:url(../quest-01/background.svg) center top / 100% auto repeat-y;pointer-events:none;
+}
+nav, .sheet header {display:flex;align-items:center;justify-content:space-between}
+nav {font-size:14px;color:#865168}
+nav a {color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+h1 {width:fit-content;position:relative;font-size:clamp(34px,10vw,43px);line-height:1.12;margin:6px auto 23px;text-align:center;transform:rotate(-2deg)}
+h1 span {color:#cf447a;display:inline-block;font-size:.75em;margin-left:7px;transform:rotate(12deg)}
+h1::after {content:"";position:absolute;left:8%;right:14%;bottom:-6px;height:7px;border-bottom:3px solid #ea8eb1;border-radius:50%}
+.sheet {
+  position:relative;padding:16px 15px 18px 27px;background-color:#fff8e9;
+  background-image:linear-gradient(90deg,transparent 16px,#eeaab780 16px 17px,transparent 17px),repeating-linear-gradient(0deg,transparent 0 23px,#e6ccd875 23px 24px);
+  border:1.4px solid #b38592;border-radius:6px 12px 10px 5px;
+  box-shadow:3px 4px #f4c9d6,4px 5px #ad8090,6px 8px #dca2b45c;
+}
+.binding {position:absolute;inset:18px auto 14px -7px;width:15px;background:radial-gradient(ellipse 4px 5px at 10px 9px,#986b7b 58%,transparent 80%) 0 0/100% 32px repeat-y;pointer-events:none}
+.binding::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 8px 3px at 6px 9px,#d2adb8 54%,#906671 70%,transparent 85%) 0 0/100% 32px repeat-y}
+.sheet header {font-size:14px;color:#874862;line-height:1.3}
+.hearts {color:#b84070;letter-spacing:2px;font-style:normal}
+figure {position:relative;margin:18px auto 17px;padding:5px 5px 0;background:#fffdf7;width:91%;border:1px solid #cfa8a8;box-shadow:1px 3px 0 #b88e902e;transform:rotate(-2deg)}
+figure::before {content:"";position:absolute;top:-8px;left:calc(50% - 27px);width:54px;height:17px;transform:rotate(6deg);background:repeating-linear-gradient(45deg,#f496b5bf 0 3px,#ffd4e4cb 3px 6px);clip-path:polygon(2% 2%,100% 0,97% 30%,100% 51%,97% 70%,99% 100%,0 98%,3% 70%,0 46%,3% 28%)}
+figure img {display:block;width:100%;height:clamp(110px,21svh,178px);object-fit:cover}
+figcaption {text-align:center;padding:5px 0;font-size:14px;color:#7e4c59}
+h2 {font-size:clamp(21px,6.1vw,25px);line-height:1.2;text-align:center;margin:15px 0 5px;text-wrap:balance}
+.instruction {text-align:center;color:#835663;font-size:14px;margin:6px 0 12px}
+#answer, #pieces {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
+.slot {width:27%;min-height:43px;background:#fffcf4;border:1px dashed #bb889a;border-bottom:2px solid #cb849c;border-radius:6px 8px 4px 5px;font-size:19px;color:#8f365b}
+.slot:disabled {color:#c39ca4}
+#pieces {margin:17px 0 0;gap:8px}
+.piece {background:#ffc7d9;border:1px solid #b9748c;min-width:40px;min-height:44px;padding:4px 9px;border-radius:8px 4px 7px 5px;box-shadow:1px 2px #caa5a0;transform:rotate(-3deg);font-size:18px}
+.piece:nth-child(3n + 2) {background:#e0eacb;transform:rotate(2deg)}
+.piece:nth-child(3n) {background:#ffdfb8;transform:rotate(-1deg)}
+.piece:disabled {opacity:.35;box-shadow:none}
+#feedback {min-height:18px;text-align:center;font-size:13px;line-height:1.25;color:#92405e;margin:12px 0 7px}
+#check {width:100%;min-height:46px;background:#f58bb1;font-size:18px;font-weight:bold;border:1.4px solid #ab6280;border-radius:11px 8px 13px 9px;box-shadow:2px 3px #e6a8bd}
+#check:disabled {background:#f9dbe4;color:#936b79}
+.contact-details {display:none}
+.contact-page::before {display:none}
+.contact-page figure {
+  text-align:center;padding:13px 10px 8px;border:2px solid #aa6982;
+  background:radial-gradient(ellipse at 70% 20%,#c97e9f,#ae5b7c);
+  border-radius:15px 11px 16px 9px;color:#fff4f7;
+}
+.contact-page figure img {
+  width:clamp(85px,15svh,118px);height:auto;aspect-ratio:1;margin:auto;
+  border:3px solid #ffe4ed;border-radius:49% 51% 48% 52%;box-shadow:1px 2px #89446270;
+}
+.contact-page figcaption {color:#fff4f7;font-size:21px;line-height:1;padding:5px 0 1px}
+.contact-page .contact-details {display:block}
+.contact-details small {font-size:12px}
+.contact-actions {display:flex;justify-content:center;gap:6px;margin-top:6px}
+.contact-actions span {display:flex;align-items:center;justify-content:center;gap:5px;width:40%;border-radius:8px 6px 9px 5px;padding:4px;background:#ffe8f232;font-size:13px}
+.contact-actions svg {fill:currentColor;width:14px;height:14px}
+
+figure img.full-picture {height:auto;aspect-ratio:4/3;margin-bottom:5px}
+
+/* The narrator is measured here before the shared introduction moves him into its dialog. */
+#screen > .boy-idle {position:absolute;top:24px;width:144px;height:210px;visibility:hidden;pointer-events:none}
+.quest-intro__wash {opacity:.96}

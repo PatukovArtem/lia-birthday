@@ -1,0 +1,82 @@
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box}body{margin:0;background:#f2e3dd;color:#3f2d32;font-family:'Love Is Script','Comic Sans MS',cursive}a{color:#a72b60}.greeting{max-width:390px;margin:auto;background:#fff0e8}.home-art{display:block;width:100%;height:auto;overflow:hidden}.quest-card{cursor:pointer;transform-box:view-box;transform-origin:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.quest-card:focus-visible{outline:3px solid #a72b60;outline-offset:5px}.quest-card:active{opacity:.8}.card-shine{opacity:0}
+.motion-ready:not([data-motion=off]) .quest-card{animation:card-sway 6.8s var(--ease-in-out) var(--card-delay) infinite;animation-play-state:paused}
+.motion-ready:not([data-motion=off]) .card-shine{animation:card-glimmer 6.8s var(--ease-in-out) var(--card-delay) infinite;animation-play-state:paused}
+.motion-ready:not([data-motion=off]) .quest-card.is-visible,.motion-ready:not([data-motion=off]) .quest-card.is-visible .card-shine{animation-play-state:running}
+.motion-ready:not([data-motion=off]) .ink-stroke{stroke-dasharray:1;stroke-dashoffset:1}
+.page-paused .quest-card,.page-paused .card-shine,.page-paused .ink-stroke{animation-play-state:paused!important}
+@keyframes card-sway{0%,100%{transform:translateY(0) rotate(-.35deg)}35%{transform:translateY(-1px) rotate(.45deg)}70%{transform:translateY(.5px) rotate(-.2deg)}}
+@keyframes card-glimmer{0%,12%{transform:translateX(0);opacity:0}22%{opacity:.4}48%{transform:translateX(270px);opacity:0}100%{transform:translateX(270px);opacity:0}}
+[data-motion=off] .ink-stroke{stroke-dashoffset:0!important;visibility:visible!important}[data-motion=off] .name-word{opacity:1!important}
+.quest-message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(350px,calc(100% - 32px));margin:0;padding:14px 18px;background:#fff7ef;border:1px solid #d89ab1;border-radius:12px;box-shadow:0 5px 25px #7b355229;text-align:center;font-size:15px;z-index:10}.quest-message:empty{display:none}
+@media(prefers-reduced-motion:reduce){.quest-card,.card-shine,.ink-stroke{animation:none!important}.ink-stroke{stroke-dashoffset:0!important;visibility:visible!important}.name-word{opacity:1!important}.card-shine{opacity:0!important}}
+@media(max-width:420px){body{background:#fff0e8}}
+
+/* Supplied couple animation: retain its own sway, share page pause controls. */
+.motion-ready .hero-animation .birthday-couple{animation-play-state:paused}
+.motion-ready:not([data-motion=off]) .hero-animation.is-visible .birthday-couple{animation-play-state:running}
+.page-paused .hero-animation .birthday-couple{animation-play-state:paused!important}
+
+/* While the story is locked, its title marks the bottom of the card. */
+html.birthday-page,html.birthday-page body{overscroll-behavior-y:none}
+.birthday-page .greeting{overflow:hidden}
+
+/* The padlock swings from the contact between the shackle and connecting link. */
+.heart-lock{transform-box:view-box;transform-origin:195px 1383px;animation:heart-lock-sway 4.8s var(--ease-in-out) infinite;animation-play-state:paused}
+.motion-ready:not([data-motion=off]) .heart-lock.is-visible{animation-play-state:running}
+.page-paused .heart-lock{animation-play-state:paused!important}
+@keyframes heart-lock-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.heart-lock{animation:none}}
+
+/* One-off reward arrival. The small gradient is static; only its opacity/scale animate. */
+.code-digit,.code-flash{transform-box:view-box}
+.code-cell.is-earned .code-digit{fill:#ba316a;font-weight:700}
+#gift-code:focus{outline:none}
+#gift-code:focus-visible{outline:2px dashed #b95680;outline-offset:6px}
+
+/* The free ends swing down from their fixed anchors at the edges of the card. */
+.chain-left, .chain-right {transform-box:view-box}
+.chain-left {transform-origin:0 1347px;--swing-past:83deg;--swing-back:58deg;--swing-rest:69deg}
+.chain-right {transform-origin:390px 1347px;--swing-past:-83deg;--swing-back:-58deg;--swing-rest:-69deg}
+.lock-shackle {transform-box:fill-box;transform-origin:15% 100%}
+.lock-drop {transform-box:fill-box;transform-origin:50% 0}
+#locked-story[data-state] .heart-lock {animation:none}
+#locked-story[data-state] .chain-left, #locked-story[data-state] .chain-right {transform:rotate(var(--swing-rest))}
+#locked-story[data-state] .lock-shackle {transform:translateY(-9px) rotate(-17deg)}
+#locked-story[data-state] .lock-drop, #locked-story[data-state] .story-shade {opacity:0}
+#locked-story[data-state] .story-title {fill:#a34371}
+#story {min-height:clamp(140px,30svh,260px);background:#fff0e8}
+
+@media (prefers-reduced-motion:no-preference) {
+  #locked-story[data-state=opening] .lock-shackle {animation:shackle-click 240ms var(--ease-out) both}
+  #locked-story[data-state=opening] .lock-drop {animation:release-heart 720ms 240ms var(--ease-in-out) both}
+  #locked-story[data-state=opening] .chain-left,
+  #locked-story[data-state=opening] .chain-right {animation:release-chain 1500ms 240ms var(--ease-in-out) both}
+  #locked-story[data-state=opening] .story-shade {animation:lift-story-shade 720ms 240ms var(--ease-out) both}
+}
+@keyframes shackle-click {
+  from {transform:none}
+  to {transform:translateY(-9px) rotate(-17deg)}
+}
+@keyframes release-heart {
+  from {opacity:1;transform:none}
+  to {opacity:0;transform:translateY(35%) rotate(9deg)}
+}
+@keyframes release-chain {
+  0% {transform:rotate(0deg)}
+  46% {transform:rotate(var(--swing-past))}
+  73% {transform:rotate(var(--swing-back))}
+  100% {transform:rotate(var(--swing-rest))}
+}
+@keyframes lift-story-shade {from {opacity:1} to {opacity:0}}
+
+#birthday-hero[role=button] {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#birthday-hero:focus-visible {outline:2px dashed #b6567a;outline-offset:3px}
+#reset-progress {width:min(330px,calc(100% - 32px));margin:auto;padding:23px 20px 19px;border:1.5px solid #aa7285;border-radius:16px 12px 17px 11px;background:#fff3ec;color:#50333d;box-shadow:4px 5px #c7849e55;text-align:center;font-family:inherit;font-style:italic}
+#reset-progress::backdrop {background:#a9577966}
+#reset-progress h2 {margin:0 0 8px;font-size:25px}
+#reset-progress p {margin:0 0 18px;font-size:16px;line-height:1.35}
+#reset-progress form div {display:flex;gap:8px}
+#reset-progress button {flex:1;min-height:44px;background:#fff8f1;color:inherit;border:1px solid #b47991;border-radius:9px 7px 10px 6px;font:inherit;cursor:pointer;touch-action:manipulation}
+#reset-progress button[value=reset] {background:#f7a4c4}
+#reset-progress button:focus-visible {outline:2px solid #a93c6b;outline-offset:2px}
