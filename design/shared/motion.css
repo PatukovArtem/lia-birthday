@@ -1,5 +1,13 @@
+@font-face {
+  font-family: 'Caveat';
+  src: url('./caveat.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --font: 'Caveat', 'Comic Sans MS', cursive; }
 :root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
-*{box-sizing:border-box}body{margin:0;background:#f2e3dd;color:#3f2d32;font-family:'Love Is Script','Comic Sans MS',cursive}a{color:#a72b60}.greeting{max-width:390px;margin:auto;background:#fff0e8}.home-art{display:block;width:100%;height:auto;overflow:hidden}.quest-card{cursor:pointer;transform-box:view-box;transform-origin:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.quest-card:focus-visible{outline:3px solid #a72b60;outline-offset:5px}.quest-card:active{opacity:.8}.card-shine{opacity:0}
+*{box-sizing:border-box}body{margin:0;background:#f2e3dd;color:#3f2d32;font-family:var(--font)}a{color:#a72b60}.greeting{max-width:390px;margin:auto;background:#fff0e8}.home-art{display:block;width:100%;height:auto;overflow:hidden}.quest-card{cursor:pointer;transform-box:view-box;transform-origin:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.quest-card:focus-visible{outline:3px solid #a72b60;outline-offset:5px}.quest-card:active{opacity:.8}.card-shine{opacity:0}
 .motion-ready:not([data-motion=off]) .quest-card{animation:card-sway 6.8s var(--ease-in-out) var(--card-delay) infinite;animation-play-state:paused}
 .motion-ready:not([data-motion=off]) .card-shine{animation:card-glimmer 6.8s var(--ease-in-out) var(--card-delay) infinite;animation-play-state:paused}
 .motion-ready:not([data-motion=off]) .quest-card.is-visible,.motion-ready:not([data-motion=off]) .quest-card.is-visible .card-shine{animation-play-state:running}
@@ -72,7 +80,7 @@ html.birthday-page,html.birthday-page body{overscroll-behavior-y:none}
 
 #birthday-hero[role=button] {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #birthday-hero:focus-visible {outline:2px dashed #b6567a;outline-offset:3px}
-#reset-progress {width:min(330px,calc(100% - 32px));margin:auto;padding:23px 20px 19px;border:1.5px solid #aa7285;border-radius:16px 12px 17px 11px;background:#fff3ec;color:#50333d;box-shadow:4px 5px #c7849e55;text-align:center;font-family:inherit;font-style:italic}
+#reset-progress {width:min(330px,calc(100% - 32px));margin:auto;padding:23px 20px 19px;border:1.5px solid #aa7285;border-radius:16px 12px 17px 11px;background:#fff3ec;color:#50333d;box-shadow:4px 5px #c7849e55;text-align:center;font-family:inherit;}
 #reset-progress::backdrop {background:#a9577966}
 #reset-progress h2 {margin:0 0 8px;font-size:25px}
 #reset-progress p {margin:0 0 18px;font-size:16px;line-height:1.35}

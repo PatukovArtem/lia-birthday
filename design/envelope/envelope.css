@@ -3,7 +3,7 @@ html:has(#envelope-intro[open]) {overflow:hidden;overscroll-behavior:none}
   position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
   margin:0;padding:0;border:0;background:transparent;color:#51323e;
   overflow:hidden;overscroll-behavior:contain;
-  font-family:'Love Is Script','Comic Sans MS',cursive;font-style:italic;
+  font-family:var(--font);
 }
 #envelope-intro::backdrop {background:transparent}
 .envelope-paper {position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff5e8,#ffe3ec 82%)}
@@ -20,7 +20,7 @@ html:has(#envelope-intro[open]) {overflow:hidden;overscroll-behavior:none}
 .envelope-meter {margin:9px 0;font:22px/1.2 Georgia,serif;letter-spacing:2px}
 .envelope-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .envelope-drop {width:min(94%,365px,80svh)}
-.envelope-button {display:block;width:100%;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.envelope-button {font-family:inherit;display:block;width:100%;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .envelope-button:focus {outline:none}
 .keyboard-input .envelope-button:focus-visible {outline:2px dashed #b6567a;outline-offset:6px}
 .envelope-art {display:block;width:100%;overflow:visible}

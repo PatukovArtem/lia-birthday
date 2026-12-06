@@ -1,4 +1,4 @@
-.quest-reward{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;background:#ffe4ee;color:#a72b60;font-family:var(--font);font-style:italic;overscroll-behavior:none}
+.quest-reward{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;background:#ffe4ee;color:#a72b60;font-family:var(--font);overscroll-behavior:none}
 .quest-reward::backdrop{background:transparent}
 .quest-reward__center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,390px);height:210px;text-align:center}
 .quest-reward__number{position:relative;display:grid;place-items:center;height:210px;opacity:0;isolation:isolate}
