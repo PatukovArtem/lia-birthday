@@ -80,10 +80,14 @@
   let previouslyOpened = false;
   try { previouslyOpened = localStorage.getItem(storyKey) === '1'; } catch {}
 
-  function openStory() {
+  function openStory(guide = false, quiet = false) {
     gate.dataset.state = 'open';
     gate.setAttribute('aria-label', 'История. Раздел открыт');
-    if (story) story.hidden = false;
+    if (story) {
+      story.hidden = false;
+      story.dispatchEvent(new CustomEvent('story-open', {detail:{guide, quiet}}));
+    }
+    gate.closest('.greeting').classList.remove('story-framing');
     try { localStorage.setItem(storyKey, '1'); } catch {}
   }
 
@@ -124,14 +128,24 @@
   async function finishArrival() {
     await arrive();
     if (!gate || !complete || gate.dataset.state === 'open') return;
-    if (!keyboard && !reduced.matches && !document.hidden) {
-      // On short screens the lock may sit below the code. Frame it before the click.
-      gate.scrollIntoView({block:'nearest', behavior:'instant'});
+    const guide = !keyboard && !reduced.matches && !document.hidden;
+    if (guide) {
+      gate.closest('.greeting').classList.add('story-framing');
+      gate.scrollIntoView({block:'center', behavior:'smooth'});
+      await new Promise(resolve => {
+        const finish = () => {
+          clearTimeout(timeout);
+          document.removeEventListener('scrollend', finish);
+          resolve();
+        };
+        const timeout = setTimeout(finish, 900);
+        document.addEventListener('scrollend', finish, {once:true});
+      });
       gate.dataset.state = 'opening';
       const chain = gate.querySelector('.story-chain .chain-left');
       await Promise.all(chain.getAnimations().map(animation => animation.finished.catch(() => {})));
     }
-    openStory();
+    openStory(guide, keyboard || reduced.matches);
   }
   void finishArrival();
 })();
