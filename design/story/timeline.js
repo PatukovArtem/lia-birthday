@@ -5,6 +5,9 @@
   const headerSpace = 72;
   let fullPlayer = null;
   let tourFilm = null;
+  const tip = document.createElement('span');
+  tip.className = 'story-tip';
+  tip.setAttribute('aria-hidden','true');
 
   function syncScrollLock() {
     document.documentElement.classList.toggle('story-scroll-locked',running || Boolean(fullPlayer));
@@ -63,6 +66,7 @@
 
   function stop() {
     running = false;
+    tip.classList.remove('is-lit');
     tourFilm = null;
     syncScrollLock();
     generation++;
@@ -100,6 +104,12 @@
     const top = entries[next].getBoundingClientRect().top + startY;
     const endY = Math.max(0, Math.min(top - headerSpace, document.documentElement.scrollHeight - innerHeight));
     const thread = arrival ? null : entries[current].querySelector('.story-thread');
+    const path = thread?.querySelector('path');
+    const length = path?.getTotalLength();
+    if (thread) {
+      entries[current].append(tip);
+      tip.classList.add('is-lit');
+    }
     const duration = Math.min(3600, Math.max(1100, Math.abs(endY - startY) * 4));
     let start;
     function tick(now) {
@@ -107,10 +117,18 @@
       start ??= now;
       const t = Math.min(1, (now - start) / duration);
       const fraction = t * t * (3 - 2 * t);
-      if (thread) thread.style.clipPath = 'inset(0 0 ' + (100 * (1 - fraction)) + '% 0)';
+      if (thread) {
+        // The reveal and the light share one point on the SVG curve.
+        const point = path.getPointAtLength(length * fraction);
+        thread.style.clipPath = 'inset(0 0 ' + (100 - point.y) + '% 0)';
+        tip.style.transform = 'translate(' + point.x + 'px,' + point.y + '%)';
+      }
       window.scrollTo({top:startY + (endY - startY) * fraction, behavior:'instant'});
       if (t < 1) frame = requestAnimationFrame(tick);
-      else showEntry(next);
+      else {
+        tip.classList.remove('is-lit');
+        showEntry(next);
+      }
     }
     frame = requestAnimationFrame(tick);
   }
@@ -226,6 +244,7 @@
     });
     section.addEventListener('play', event => {
       if (!running) return;
+      tip.classList.remove('is-lit');
       const previous = tourFilm;
       tourFilm = event.target;
       if (previous && previous !== tourFilm) previous.pause();

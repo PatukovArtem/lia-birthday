@@ -12,7 +12,20 @@
 .story-memory > * + * {margin-top:16px}
 .story-dot {position:absolute;top:31px;left:11px;width:11px;height:11px;background:#d7497c;border:2px solid #fff3ef;border-radius:48% 54% 46% 52%;box-shadow:0 0 0 1px #b84972}
 .story-dot::after {content:"";position:absolute;inset:-6px;border:1px solid #ec588c;border-radius:50%;opacity:0}
-.story-thread {position:absolute;z-index:-1;top:36px;left:0;width:33px;height:100%;overflow:visible}
+.story-thread,.story-tip {position:absolute;top:36px;left:0;width:33px;height:100%;pointer-events:none}
+.story-thread {z-index:-1;overflow:visible}
+.story-tip {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  /* Only the small halo paints. Its carrier uses the same scale as the thread. */
+  .story-running .story-tip {visibility:visible}
+  .story-tip::before {
+    content:"";position:absolute;top:-18px;left:-18px;width:36px;height:36px;border-radius:50%;
+    background:radial-gradient(circle,#fffaf4 0 9%,#ffe8ef 12%,#ff8bba 24%,#f9649d85 42%,#fa7cab00 72%);
+    opacity:0;transition:opacity 280ms var(--ease-out);
+  }
+  .story-tip.is-lit::before {opacity:1;animation:story-tip-glow 1.3s ease-in-out infinite alternate}
+  @keyframes story-tip-glow {from {transform:scale(.86)} to {transform:scale(1.12)}}
+}
 .story-thread path {stroke:#cc628b;stroke-width:4;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .story-thread .thread-halo {stroke:#ed7aaa;stroke-width:9;opacity:.22}
 .story-sticker {display:block;text-align:center}
