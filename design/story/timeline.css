@@ -40,3 +40,29 @@
 .greeting.story-framing {padding-bottom:36svh}
 .story-copy-rest {visibility:hidden}
 .story-copy-reader {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Mask the film and its poster together; keep the controls on the paper below. */
+.film-player {
+  --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 270' preserveAspectRatio='none'%3E%3Cpath d='M150 40C131 18 105 3 81 5C35 5 6 37 7 78C8 135 59 183 122 236C137 249 144 257 150 259C156 260 165 250 178 239C235 190 290 138 293 83C296 40 270 9 228 6C197 3 170 17 150 40Z'/%3E%3C/svg%3E");
+}
+.film-heart {position:relative;width:min(100%,300px);margin-inline:auto;aspect-ratio:300/270;filter:drop-shadow(0 3px 1px #b6647f40)}
+.film-heart::before,.film-window {position:absolute;inset:0;-webkit-mask:var(--heart) center/100% 100% no-repeat;mask:var(--heart) center/100% 100% no-repeat}
+.film-heart::before {content:"";background:#d7829e}
+.film-window {inset:3px;background:#563b45}
+.film-window .story-film {width:100%;height:100%;object-fit:cover;max-height:none;border-radius:0}
+/* Telegram's square video notes contain a circular image on white. */
+.film-player:not(.film-full) .story-film[width="400"][height="400"] {transform:scale(1.14)}
+.film-controls {display:flex;align-items:center;gap:12px;width:min(100%,300px);margin:2px auto 0}
+.film-controls button {min-height:44px;background:transparent;color:#9e3762;border:0;cursor:pointer}
+.film-toggle {width:44px;flex:none;display:grid;place-items:center}
+.film-toggle svg {fill:currentColor;width:23px;height:23px}
+.film-seek {flex:1;min-width:0;height:44px;margin:0;accent-color:#ba537e;cursor:pointer}
+.film-frame {font:600 19px/1 var(--font);padding:0 6px}
+.film-controls :focus-visible {outline:2px solid #ac436c;outline-offset:1px;border-radius:6px}
+.pause-icon,.film-playing .play-icon {display:none}
+.film-playing .pause-icon {display:inline}
+.film-full .film-heart {aspect-ratio:auto;filter:none}
+.film-full .film-heart::before,.film-full .film-toggle,.film-full .film-seek {display:none}
+.film-full .film-window {position:static;mask:none;-webkit-mask:none;border-radius:22px;overflow:hidden}
+.film-full .story-film {height:auto;max-height:68svh;object-fit:contain}
+.film-full .film-frame {margin-inline-start:auto}

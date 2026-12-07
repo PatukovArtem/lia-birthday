@@ -123,10 +123,54 @@
     travel(index, true);
   }
 
+  function setupFilms() {
+    const template = section.querySelector('#story-film-player');
+    for (const film of section.querySelectorAll('.story-film')) {
+      const player = template.content.firstElementChild.cloneNode(true);
+      const toggle = player.querySelector('.film-toggle');
+      const seek = player.querySelector('.film-seek');
+      const frame = player.querySelector('.film-frame');
+      player.setAttribute('role','group');
+      player.setAttribute('aria-label',film.getAttribute('aria-label'));
+      film.replaceWith(player);
+      player.querySelector('.film-window').append(film);
+      film.controls = false;
+
+      function syncPlay() {
+        const playing = !film.paused && !film.ended;
+        player.classList.toggle('film-playing',playing);
+        toggle.setAttribute('aria-label',playing ? 'Приостановить' : 'Воспроизвести');
+      }
+      function playOrPause() {
+        if (film.paused) film.play().catch(() => { if (film.error) setFull(true); });
+        else film.pause();
+      }
+      function setFull(full) {
+        player.classList.toggle('film-full',full);
+        frame.setAttribute('aria-pressed',String(full));
+        frame.textContent = full ? 'В сердечко' : 'Весь кадр';
+        film.controls = full;
+      }
+      toggle.addEventListener('click',playOrPause);
+      film.addEventListener('click',() => { if (!film.controls) playOrPause(); });
+      frame.addEventListener('click',() => setFull(!film.controls));
+      for (const type of ['play','pause','ended']) film.addEventListener(type,syncPlay);
+      film.addEventListener('durationchange',() => {
+        if (!Number.isFinite(film.duration)) return;
+        seek.max = String(film.duration);
+        seek.disabled = false;
+      });
+      film.addEventListener('timeupdate',() => { seek.value = String(film.currentTime); });
+      seek.addEventListener('input',() => { film.currentTime = Number(seek.value); });
+    }
+    template.remove();
+  }
+
   section.addEventListener('story-open', event => {
     const template = section.querySelector('template');
     if (!template) return;
     template.replaceWith(template.content.cloneNode(true));
+    setupFilms();
     entries = [...section.querySelectorAll('.story-entry')];
     button = section.querySelector('.story-guide');
     entries.slice(0,-1).forEach((entry, i) => {
