@@ -90,3 +90,34 @@ if (document.querySelector('#envelope-intro[open]')) {
 } else {
   enableBirthdayMotion();
 }
+
+// Let navigation start immediately while the current card fades over slow loads.
+(() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let reset;
+  function clear() {
+    clearTimeout(reset);
+    root.classList.remove('card-leaving','card-arriving');
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reduced.matches ||
+        link.hasAttribute('download') || (link.getAttribute('target') || '_self') !== '_self') return;
+    if (!link.matches('.quest-card') && link.getAttribute('href')?.split('#')[0] !== '../../index.html') return;
+    clear();
+    root.classList.add('card-leaving');
+    // Restore the page if navigation is cancelled by the browser.
+    reset = setTimeout(clear, 3500);
+  });
+  function arrive() {
+    clear();
+    if (reduced.matches) return;
+    root.classList.add('card-arriving');
+    reset = setTimeout(clear, 280);
+  }
+  document.addEventListener('DOMContentLoaded', arrive, {once:true});
+  window.addEventListener('pageshow', event => { if (event.persisted) arrive(); });
+  window.addEventListener('pagehide',clear);
+})();

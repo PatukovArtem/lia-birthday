@@ -88,3 +88,17 @@ html.birthday-page,html.birthday-page body{overscroll-behavior-y:none}
 #reset-progress button {flex:1;min-height:44px;background:#fff8f1;color:inherit;border:1px solid #b47991;border-radius:9px 7px 10px 6px;font:inherit;cursor:pointer;touch-action:manipulation}
 #reset-progress button[value=reset] {background:#f7a4c4}
 #reset-progress button:focus-visible {outline:2px solid #a93c6b;outline-offset:2px}
+
+/* Cover the active dialog as well as the document during navigation. */
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes card-page-out {to {opacity:0}}
+  @keyframes card-wash-in {from {opacity:0} to {opacity:.85}}
+
+  html.card-leaving::after, html.card-leaving dialog:modal::after,
+  html.card-arriving::after, html.card-arriving dialog:modal::after {
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483647;
+    background:#ffe5ee;
+  }
+  html.card-leaving::after, html.card-leaving dialog:modal::after {animation:card-wash-in 180ms ease-out both}
+  html.card-arriving::after, html.card-arriving dialog:modal::after {animation:card-page-out 260ms ease-out both}
+}
