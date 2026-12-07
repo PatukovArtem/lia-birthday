@@ -3,6 +3,12 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let entries, button, frame, timer, current = 0, running = false;
   const headerSpace = 72;
+  let fullPlayer = null;
+  let tourFilm = null;
+
+  function syncScrollLock() {
+    document.documentElement.classList.toggle('story-scroll-locked',running || Boolean(fullPlayer));
+  }
   const writers = new Map();
   let reader, generation = 0;
 
@@ -57,6 +63,8 @@
 
   function stop() {
     running = false;
+    tourFilm = null;
+    syncScrollLock();
     generation++;
     cancelAnimationFrame(frame);
     clearTimeout(timer);
@@ -113,8 +121,10 @@
     generation++;
     reader.disconnect();
     running = true;
+    syncScrollLock();
     section.classList.add('story-running');
     button.textContent = 'Пауза';
+    button.focus({preventScroll:true});
     entries.forEach((entry, i) => {
       entry.classList.toggle('story-pending', i >= index);
       const thread = entry.querySelector('.story-thread');
@@ -146,10 +156,20 @@
         else film.pause();
       }
       function setFull(full) {
+        if (full === (player === fullPlayer)) return;
+        if (full) {
+          if (fullPlayer) fullPlayer.querySelector('.film-frame').click();
+          fullPlayer = player;
+          if (running) stop();
+        } else {
+          fullPlayer = null;
+        }
         player.classList.toggle('film-full',full);
+        syncScrollLock();
         frame.setAttribute('aria-pressed',String(full));
         frame.textContent = full ? 'В сердечко' : 'Весь кадр';
         film.controls = full;
+        if (full) player.scrollIntoView({block:'center',behavior:'instant'});
       }
       toggle.addEventListener('click',playOrPause);
       film.addEventListener('click',() => { if (!film.controls) playOrPause(); });
@@ -175,7 +195,7 @@
     button = section.querySelector('.story-guide');
     entries.slice(0,-1).forEach((entry, i) => {
       const curve = i % 2 ? 'M16.5 0 C4 23 32 54 16.5 100' : 'M16.5 0 C30 33 2 65 16.5 100';
-      entry.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="story-thread" viewBox="0 0 33 100" preserveAspectRatio="none"><path d="' + curve + '"/></svg>');
+      entry.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="story-thread" viewBox="0 0 33 100" preserveAspectRatio="none"><path class="thread-halo" d="' + curve + '"/><path d="' + curve + '"/></svg>');
     });
     if (!event.detail.quiet && !reduced.matches) entries.forEach(prepareCopy);
     reader = new IntersectionObserver(records => {
@@ -189,20 +209,42 @@
     button.hidden = reduced.matches;
     button.addEventListener('click', () => {
       if (running) { stop(); return; }
+      if (fullPlayer) fullPlayer.querySelector('.film-frame').click();
       const first = entries.findIndex(entry => entry.getBoundingClientRect().bottom > headerSpace);
       start(first < 0 || first === entries.length - 1 ? 0 : first);
     });
-    const interrupt = event => {
-      if (running && !button.contains(event.target)) stop();
-    };
-    for (const type of ['pointerdown','wheel','touchstart']) window.addEventListener(type,interrupt,{passive:true});
     window.addEventListener('keydown', event => {
-      if (running && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Tab','Escape'].includes(event.key)) stop();
+      if (event.key === 'Escape') {
+        if (fullPlayer) fullPlayer.querySelector('.film-frame').click();
+        else if (running) stop();
+      }
     });
-    section.addEventListener('play', () => { if (running) stop(); },true);
+    document.addEventListener('focusin', event => {
+      // Keyboard navigation can leave either mode without trapping focus off screen.
+      if (fullPlayer && !fullPlayer.contains(event.target)) fullPlayer.querySelector('.film-frame').click();
+      if (running && !section.contains(event.target)) stop();
+    });
+    section.addEventListener('play', event => {
+      if (!running) return;
+      const previous = tourFilm;
+      tourFilm = event.target;
+      if (previous && previous !== tourFilm) previous.pause();
+      generation++;
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    },true);
+    section.addEventListener('pause', event => {
+      if (tourFilm !== event.target) return;
+      tourFilm = null;
+      const index = entries.indexOf(event.target.closest('.story-entry'));
+      if (running && index >= 0) showEntry(index);
+    },true);
     reduced.addEventListener('change', () => { stop(); button.hidden = reduced.matches; if (reduced.matches) writers.forEach(w => w.finish?.()); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && running) stop(); });
-    window.addEventListener('pagehide',stop);
+    window.addEventListener('pagehide',() => {
+      if (fullPlayer) fullPlayer.querySelector('.film-frame').click();
+      stop();
+    });
     if (event.detail.guide && !document.hidden) start(0);
     else observeReading();
   });

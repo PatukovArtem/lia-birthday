@@ -13,7 +13,8 @@
 .story-dot {position:absolute;top:31px;left:11px;width:11px;height:11px;background:#d7497c;border:2px solid #fff3ef;border-radius:48% 54% 46% 52%;box-shadow:0 0 0 1px #b84972}
 .story-dot::after {content:"";position:absolute;inset:-6px;border:1px solid #ec588c;border-radius:50%;opacity:0}
 .story-thread {position:absolute;z-index:-1;top:36px;left:0;width:33px;height:100%;overflow:visible}
-.story-thread path {stroke:#d37797;stroke-width:2;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.story-thread path {stroke:#cc628b;stroke-width:4;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.story-thread .thread-halo {stroke:#ed7aaa;stroke-width:9;opacity:.22}
 .story-sticker {display:block;text-align:center}
 .story-sticker img {display:block;width:min(100%,210px);height:auto;margin:auto}
 .story-print {position:relative;width:min(81%,205px);margin-inline:auto;transform:rotate(-3deg)}
@@ -30,11 +31,11 @@
 .story-entry:last-child {padding-bottom:0}
 @media (prefers-reduced-motion:no-preference) {
   .story-running .story-current .story-dot::after {animation:story-pulse 1.8s var(--ease-out) infinite}
-  .story-running .story-current .story-thread path {animation:story-thread-pulse 1.8s ease-in-out infinite alternate}
+  .story-thread .thread-halo {animation:story-thread-pulse 2.2s ease-in-out infinite}
   .story-running .story-pending .story-dot,.story-running .story-pending .story-memory,.story-running .story-pending h2 {opacity:0}
   .story-running .story-dot,.story-running .story-memory,.story-running h2 {transition:opacity 240ms var(--ease-out)}
   @keyframes story-pulse {from {transform:scale(.92);opacity:.85} to {transform:scale(1.7);opacity:0}}
-  @keyframes story-thread-pulse {from {opacity:.68} to {opacity:1}}
+  @keyframes story-thread-pulse {0%,100% {opacity:.12} 50% {opacity:.72}}
 }
 .birthday-page .greeting:has(#story:not([hidden])) {overflow:clip}
 .greeting.story-framing {padding-bottom:36svh}
@@ -66,3 +67,6 @@
 .film-full .film-window {position:static;mask:none;-webkit-mask:none;border-radius:22px;overflow:hidden}
 .film-full .story-film {height:auto;max-height:68svh;object-fit:contain}
 .film-full .film-frame {margin-inline-start:auto}
+
+/* Keep programmatic camera movement available while blocking manual page scrolling. */
+html.story-scroll-locked {overflow:hidden;overscroll-behavior:none}
