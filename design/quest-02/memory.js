@@ -33,7 +33,7 @@
       card.setAttribute('aria-label', `Карточка ${i + 1}, закрыта`); card.setAttribute('aria-pressed', 'false');
       card.style.setProperty('--tilt', [-1.1, .6, -.4, .7, -.8, .5][i % 6] + 'deg');
       card.style.setProperty('--card-motion-delay', (-i * 1.4) + 's');
-      card.innerHTML = `<div class="face" aria-hidden="true"><img src="card-${id}.png" alt="" draggable="false"></div><div class="back" aria-hidden="true">${heart}<small>мы с тобой</small></div><span class="badge" aria-hidden="true">✓</span>`;
+      card.innerHTML = `<div class="face" aria-hidden="true"><img src="card-${id}.webp" alt="" draggable="false"></div><div class="back" aria-hidden="true">${heart}<small>мы с тобой</small></div><span class="badge" aria-hidden="true">✓</span>`;
       card.addEventListener('click', event => select(card, event.detail === 0));
       board.append(card);
       if (cardObserver) cardObserver.observe(card); else card.classList.add('card-visible');

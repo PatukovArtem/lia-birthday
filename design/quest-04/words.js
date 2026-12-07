@@ -1,25 +1,25 @@
 (() => {
   const pages = [
     {
-      picture: 'contact-avatar.jpg', kind: 'contact',
+      picture: 'contact-avatar.webp', kind: 'contact',
       alt: 'Рисованная аватарка контакта: селфи в зеркале', caption: '••• ♡',
       clue: 'Как ты у меня записана?',
       pieces: ['ка', 'ю', 'ли', 'ень', 'ша'], answer: ['ли', 'ень', 'ка']
     },
     {
-      picture: 'cartoon-note.jpg', kind: 'illustration',
+      picture: 'cartoon-note.webp', kind: 'illustration',
       alt: 'Записка Артёму: «я … тебя ❤️». Среднее слово закрашено розовым карандашом.',
       clue: 'Как я тебя?',
       pieces: ['блю', 'ла', 'лу', 'ша', 'ю'], answer: ['лу', 'ю', 'блю']
     },
     {
-      picture: 'cartoon-wizard.jpg', kind: 'illustration',
+      picture: 'cartoon-wizard.webp', kind: 'illustration',
       alt: 'Фиолетовый волшебник в золотой шляпе со звёздами и с волшебной палочкой.',
       clue: 'Как зовут нашего сынишку?',
       pieces: ['ган', 'ша', 'Ти', 'пу', 'ко'], answer: ['Ти', 'пу', 'ган']
     },
     {
-      picture: 'cartoon-portrait.jpg', kind: 'illustration',
+      picture: 'cartoon-portrait.webp', kind: 'illustration',
       alt: 'Девушка улыбается, подперев щёки руками. Подпись закрашена розовым карандашом.',
       clue: 'Какая тута надпись?',
       pieces: ['жу', 'ви', 'лю', 'сле', 'щу'], answer: ['сле', 'жу']

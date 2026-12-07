@@ -1,6 +1,11 @@
 function enableBirthdayMotion() {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (document.querySelector('.greeting') && !navigator.connection?.saveData) {
+    const actor = new Image();
+    actor.fetchPriority = 'low';
+    actor.src = 'design/shared/quest-boy.webp';
+  }
   const handwriting = new Map();
   function syncHandwriting() {
     const enabled = root.dataset.motion !== 'off' && !document.hidden;

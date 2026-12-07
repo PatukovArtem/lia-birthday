@@ -18,7 +18,9 @@
   const dialog=document.createElement('dialog');dialog.className='quest-intro';dialog.tabIndex=-1;
   dialog.setAttribute('aria-label',(config.title||'Угадай песню')+'. Мальчик расскажет, как играть.');
   dialog.innerHTML='<div class="quest-intro__wash" aria-hidden="true"><div class="quest-intro__bloom"></div></div><div class="quest-intro__ring" aria-hidden="true"></div><button class="quest-intro__tell" type="button" aria-expanded="false" aria-controls="quest-intro-rules">Рассказать</button><section class="quest-intro__rules" id="quest-intro-rules" hidden aria-label="Рассказ о квесте"><p class="quest-intro__speech"></p><p class="quest-intro__voice-status" role="status"></p><button class="quest-intro__start" type="button">Начать квест</button></section><audio id="quest-narration" preload="metadata"></audio>';
-  dialog.querySelector('#quest-narration').src=window.questNarrationData.src;
+  const voice = dialog.querySelector('#quest-narration');
+  voice.preload = navigator.connection?.saveData ? 'metadata' : 'auto';
+  voice.src = window.questNarrationData.src;
   document.body.append(dialog);dialog.append(boy);dialog.showModal();dialog.focus({preventScroll:true});
   const wash=dialog.querySelector('.quest-intro__wash'),bloom=dialog.querySelector('.quest-intro__bloom');
   const ring=dialog.querySelector('.quest-intro__ring'),tell=dialog.querySelector('.quest-intro__tell');

@@ -158,20 +158,20 @@
   album.showModal();album.scrollTop=0;syncModal();
  }
  const filmsByStage = [{
-  bed: ['concepts/cuddle-user/five-more-minutes-loop.mp4', 'concepts/cuddle-user/poster.png'],
-  pancakes: ['concepts/pancakes-loop.mp4?v=3', 'concepts/pancakes-poster.jpg'],
-  alarm: ['concepts/alarm-loop.mp4', 'concepts/alarm-poster.jpg'],
-  hug: ['concepts/first-kiss-loop.mp4', 'concepts/first-kiss-poster.jpg']
+  bed: ['media/five-more-minutes-loop.mp4', 'media/poster.webp'],
+  pancakes: ['media/pancakes-loop.mp4', 'media/pancakes-poster.webp'],
+  alarm: ['media/alarm-loop.mp4', 'media/alarm-poster.webp'],
+  hug: ['media/first-kiss-loop.mp4', 'media/first-kiss-poster.webp']
  }, {
-  walk: ['concepts/park-walk-loop.mp4?v=2', 'concepts/park-walk-poster.jpg'],
-  tea: ['concepts/shop-loop.mp4', 'concepts/shop-poster.jpg'],
-  snow: ['concepts/snowball-loop.mp4', 'concepts/snowball-poster.jpg'],
-  hug: ['concepts/lantern-hug-loop.mp4', 'concepts/lantern-hug-poster.jpg']
+  walk: ['media/park-walk-loop.mp4', 'media/park-walk-poster.webp'],
+  tea: ['media/shop-loop.mp4', 'media/shop-poster.webp'],
+  snow: ['media/snowball-loop.mp4', 'media/snowball-poster.webp'],
+  hug: ['media/lantern-hug-loop.mp4', 'media/lantern-hug-poster.webp']
  }, {
-  bench: ['concepts/evening-bench-loop.mp4', 'concepts/evening-bench-poster.jpg'],
-  film: ['concepts/movie-night-loop.mp4', 'concepts/movie-night-poster.jpg'],
-  talk: ['concepts/kitchen-talk-loop.mp4', 'concepts/kitchen-talk-poster.jpg'],
-  shoulder: ['concepts/shoulder-loop.mp4', 'concepts/shoulder-poster.jpg']
+  bench: ['media/evening-bench-loop.mp4', 'media/evening-bench-poster.webp'],
+  film: ['media/movie-night-loop.mp4', 'media/movie-night-poster.webp'],
+  talk: ['media/kitchen-talk-loop.mp4', 'media/kitchen-talk-poster.webp'],
+  shoulder: ['media/shoulder-loop.mp4', 'media/shoulder-poster.webp']
  }];
  function showResult(indices){
   stopFilms();
@@ -201,6 +201,8 @@
  confirm.addEventListener('click',async event=>{
   if(selected===null||busy)return;
   chosen[stage]=selected;
+  const icon = stages[stage].options[selected][0];
+  window.prepareSceneVideo(...filmsByStage[stage][icon]);
   if(stage<2){stage++;render();status.textContent=`Теперь выбираем ${stages[stage].name}.`;window.scrollTo({top:0,behavior:'instant'});choices.querySelector('button').focus({preventScroll:true});return;}
   busy=true;confirm.disabled=true;
   try{
