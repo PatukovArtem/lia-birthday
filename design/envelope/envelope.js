@@ -21,6 +21,13 @@
   const tokens = getComputedStyle(document.documentElement);
   const easeOut = tokens.getPropertyValue('--ease-out').trim();
   const easeMove = tokens.getPropertyValue('--ease-in-out').trim();
+  const soundFolder = new URL('.', document.currentScript.src);
+  const tapSounds = ['rustle-1', 'rustle-2', 'rustle-3', 'rustle-4', 'envelope-open'].map(name => {
+    const sound = new Audio();
+    sound.preload = 'auto';
+    sound.src = new URL(name + '.wav', soundFolder).href;
+    return sound;
+  });
   let taps = 0;
   let tapAnimation;
   let finished = false;
@@ -127,6 +134,10 @@
   button.addEventListener('click', event => {
     if (taps >= 5) return;
     taps++;
+    // Play in the tap handler so mobile browsers can start audio with this gesture.
+    // A quick next tap replaces the previous rustle, just like the shake below.
+    if (taps > 1) tapSounds[taps - 2].pause();
+    void tapSounds[taps - 1].play().catch(() => {});
     dialog.dataset.taps = taps;
     dialog.querySelector('.envelope-meter').textContent = Array.from({length:5}, (_,i) => i < taps ? '♥' : '♡').join(' ');
     dialog.querySelector('.envelope-status').textContent = taps + ' из 5';
@@ -134,7 +145,7 @@
     if (taps === 5) {
       void open(event.detail === 0).catch(finish);
     } else if (event.detail && !reduced.matches && art.animate) {
-      tapAnimation = animate(art,shake(taps * 1.25),240,{easing:easeMove,fill:'none'});
+      tapAnimation = animate(art,shake(taps * 1.25),150 + (taps - 1) * 60,{easing:easeMove,fill:'none'});
     }
   });
   dialog.addEventListener('keydown', () => dialog.classList.add('keyboard-input'));

@@ -169,6 +169,7 @@ byId('slide').addEventListener('keydown',event=>{if(event.key==='Enter'||event.k
 new IntersectionObserver(entries => { videoInView = entries[0].isIntersecting; updateVideo(); }, {threshold:.15}).observe(byId('carousel'));
 reducedMotion.addEventListener('change', () => { if(reducedMotion.matches) { wantsVideo = false; updateVideo(); } });
 byId('prev').addEventListener('click',()=>select(selected-1));byId('next').addEventListener('click',()=>select(selected+1));document.querySelectorAll('.dot').forEach(dot=>dot.addEventListener('click',()=>select(Number(dot.dataset.index))));let advancing=false;
+const playCorrectAnswer = window.prepareCardSound('string-pluck');
 byId('confirm').addEventListener('click',async event=>{
   if(advancing||byId('confirm').disabled)return;
   const correct=selected===window.birthdaySong.round.correctVideoIndex;
@@ -180,6 +181,7 @@ byId('confirm').addEventListener('click',async event=>{
   advancing=true;byId('confirm').disabled=true;
   const hasNext=window.birthdaySong.hasNextRound;
   try{
+    void playCorrectAnswer();
     await window.playRoundTransition({trigger:byId('confirm'),keyboard:event.detail===0,reveal:hasNext?undefined:options=>window.showQuestReward(options),commit:()=>{
       // Only the song changes behind the pink veil; video playback is untouched.
       byId('result').hidden=false;byId('result').dataset.correct='true';

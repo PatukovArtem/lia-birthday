@@ -91,11 +91,78 @@ if (document.querySelector('#envelope-intro[open]')) {
   enableBirthdayMotion();
 }
 
-// Let navigation start immediately while the current card fades over slow loads.
+// Each screen prepares only its own short cues. A shared audio context mixes
+// them with the current song without changing the music player's state.
+window.getCardAudioContext = (() => {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  let context;
+  return () => {
+    if (!AudioEngine) return null;
+    try { return context ??= new AudioEngine(); } catch { return null; }
+  };
+})();
+
+// A later animation can play its cue after the original tap has finished.
+function unlockCardAudio() {
+  const context = window.getCardAudioContext();
+  if (context && context.state !== 'running') void context.resume().catch(() => {});
+}
+document.addEventListener('click', unlockCardAudio, {capture:true});
+
+window.prepareCardSound = (() => {
+  const folder = new URL('sounds/', document.currentScript.src);
+  return (name, {onBlocked} = {}) => {
+    const url = new URL(name + '.wav', folder);
+    const context = location.protocol === 'file:' ? null : window.getCardAudioContext();
+    if (!context) {
+      const audio = new Audio(url.href);
+      audio.preload = 'auto';
+      const play = (durationMs, started = performance.now()) => {
+        if (document.hidden) return;
+        audio.playbackRate = durationMs && Number.isFinite(audio.duration) ? audio.duration * 1000 / durationMs : 1;
+        const elapsed = performance.now() - started;
+        if (durationMs && elapsed >= durationMs) return;
+        audio.currentTime = durationMs && Number.isFinite(audio.duration) ? elapsed / durationMs * audio.duration : 0;
+        void audio.play().catch(error => { if (error.name === 'NotAllowedError') onBlocked?.(); });
+      };
+      play.stop = () => audio.pause();
+      return play;
+    }
+    const buffer = fetch(url).then(response => {
+      if (!response.ok) throw new Error('Missing sound');
+      return response.arrayBuffer();
+    }).then(bytes => context.decodeAudioData(bytes)).catch(() => null);
+    let voice, version = 0;
+    const play = async (durationMs, started = performance.now()) => {
+      const request = ++version;
+      if (document.hidden) return;
+      try {
+        await context.resume();
+        const clip = await buffer;
+        const elapsed = performance.now() - started;
+        if (request !== version || !clip || document.hidden || elapsed >= (durationMs || 200)) return;
+        voice?.stop();
+        voice = context.createBufferSource();
+        voice.buffer = clip;
+        if (durationMs) voice.playbackRate.value = clip.duration * 1000 / durationMs;
+        voice.connect(context.destination);
+        voice.start(0, durationMs ? clip.duration * elapsed / durationMs : 0);
+      } catch (error) { if (error.name === 'NotAllowedError') onBlocked?.(); }
+    };
+    play.stop = () => {
+      version++;
+      voice?.stop();
+      voice = null;
+    };
+    return play;
+  };
+})();
+
 (() => {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let reset;
+  const turnPage = window.prepareCardSound(document.querySelector('.greeting') ? 'page-turn' : 'page-settle');
+  let navigation, reset;
   function clear() {
     clearTimeout(reset);
     root.classList.remove('card-leaving','card-arriving');
@@ -103,11 +170,20 @@ if (document.querySelector('#envelope-intro[open]')) {
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reduced.matches ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
         link.hasAttribute('download') || (link.getAttribute('target') || '_self') !== '_self') return;
     if (!link.matches('.quest-card') && link.getAttribute('href')?.split('#')[0] !== '../../index.html') return;
+    const destination = new URL(link.getAttribute('href'), document.baseURI);
+    event.preventDefault();
+    if (navigation) return;
     clear();
-    root.classList.add('card-leaving');
+    void turnPage();
+    if (!reduced.matches) root.classList.add('card-leaving');
+    // Keep the outgoing document alive for the short page sound.
+    navigation = setTimeout(() => {
+      navigation = undefined;
+      location.assign(destination.href);
+    }, 190);
     // Restore the page if navigation is cancelled by the browser.
     reset = setTimeout(clear, 3500);
   });
@@ -119,5 +195,9 @@ if (document.querySelector('#envelope-intro[open]')) {
   }
   document.addEventListener('DOMContentLoaded', arrive, {once:true});
   window.addEventListener('pageshow', event => { if (event.persisted) arrive(); });
-  window.addEventListener('pagehide',clear);
+  window.addEventListener('pagehide', () => {
+    clearTimeout(navigation);
+    navigation = undefined;
+    clear();
+  });
 })();

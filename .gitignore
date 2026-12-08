@@ -15,6 +15,8 @@
 !/музыка/
 !/design/envelope/envelope.css
 !/design/envelope/envelope.js
+!/design/envelope/rustle-[1-4].wav
+!/design/envelope/envelope-open.wav
 !/design/quest-01/background.svg
 !/design/quest-01/index.html
 !/design/quest-01/narration-data.js
@@ -89,6 +91,8 @@
 !/design/shared/caveat.ttf
 !/design/shared/Caveat-OFL.txt
 !/design/shared/motion.css
+!/design/shared/sounds/
+!/design/shared/sounds/*.wav
 !/design/shared/motion.js
 !/design/shared/progress.js
 !/design/shared/reset.js

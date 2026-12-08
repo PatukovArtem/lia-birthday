@@ -1,6 +1,8 @@
 (() => {
   const heart = '<svg viewBox="0 0 70 72" fill="none"><path d="M15 29C2 11 22 3 33 18C39 3 61 8 57 25Q53 40 34 54Q20 42 15 29Z" fill="#fff1e8" stroke="#a85f7b" stroke-width="1.6"/><path d="M28 38C17 25 31 15 42 29C48 18 65 23 62 36Q58 48 44 61Q33 50 28 38Z" fill="#f789b5" stroke="#a85f7b" stroke-width="1.5"/><path d="m33 36 8-8m-5 15 13-14m-7 21 12-15" stroke="#dc6798" opacity=".65" stroke-width="1.3"/></svg>';
   const board = document.querySelector('.board');
+  const playFlip = window.prepareCardSound('card-flip');
+  const playPair = window.prepareCardSound('pair-notes');
   const status = document.getElementById('game-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const totals = [6, 10, 18], columns = [3, 5, 6];
@@ -49,6 +51,7 @@
   async function select(card, keyboard) {
     if (document.documentElement.dataset.questIntro === 'open' || busy || card === first || card.classList.contains('matched')) return;
     document.documentElement.classList.toggle('keyboard-turn', keyboard);
+    void playFlip();
     open(card, true);
     if (!first) { first = card; return; }
     busy = true; moves++; update();
@@ -56,12 +59,14 @@
     if (previous.dataset.image !== card.dataset.image) {
       status.textContent = 'Пока не пара. Попробуй ещё.';
       await wait(1000);
+      void playFlip();
       open(previous, false); open(card, false); first = null; busy = false; return;
     }
     for (const matched of [previous, card]) {
       matched.classList.add('matched'); matched.setAttribute('aria-disabled', 'true'); matched.tabIndex = -1;
       matched.setAttribute('aria-label', matched.getAttribute('aria-label') + ', пара найдена');
     }
+    void playPair();
     window.celebratePair?.({keyboard});
     pairs++; first = null; update(); status.textContent = `Пара найдена. ${pairs} из ${totals[stage]}.`;
     if (pairs !== totals[stage]) {

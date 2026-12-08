@@ -25,6 +25,8 @@
       pieces: ['жу', 'ви', 'лю', 'сле', 'щу'], answer: ['сле', 'жу']
     }
   ];
+  const pencilTap = window.prepareCardSound('pencil-tap');
+  const underline = window.prepareCardSound('pencil-underline');
   const storageKey = 'lia-dictionary-page-v1';
   const picture = document.querySelector('#picture');
   const clue = document.querySelector('#clue');
@@ -39,6 +41,11 @@
   } catch {}
   let picked = [];
   let turning = false;
+
+  function correctWord() {
+    const {pieces, answer} = pages[pageIndex];
+    return picked.length === answer.length && picked.every((index, slot) => pieces[index] === answer[slot]);
+  }
 
   function renderAnswer() {
     const page = pages[pageIndex];
@@ -89,6 +96,8 @@
       button.addEventListener('click', () => {
         if (turning || picked.length === page.answer.length) return;
         picked.push(index);
+        void pencilTap();
+        if (correctWord()) void underline();
         feedback.textContent = '';
         renderAnswer();
       });
@@ -99,8 +108,7 @@
 
   check.addEventListener('click', async event => {
     if (turning || check.disabled) return;
-    const page = pages[pageIndex];
-    if (!picked.every((index, slot) => page.pieces[index] === page.answer[slot])) {
+    if (!correctWord()) {
       feedback.textContent = 'Попробуй ещё раз. Нажми на кусочек в ответе, чтобы убрать его.';
       return;
     }

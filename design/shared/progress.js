@@ -93,6 +93,7 @@
 
   if (complete && gate && (!received || previouslyOpened)) openStory();
   if(!received)return;
+  const releaseLock = complete && !previouslyOpened ? window.prepareCardSound('lock-release') : null;
   const cell=document.querySelector('[data-code-slot="'+rewards[rewardName].slot+'"]');
   const digit=cell.querySelector('.code-digit');
   function reveal(){revealReward(rewardName);}
@@ -142,9 +143,11 @@
         document.addEventListener('scrollend', finish, {once:true});
       });
       gate.dataset.state = 'opening';
+      void releaseLock?.();
       const chain = gate.querySelector('.story-chain .chain-left');
       await Promise.all(chain.getAnimations().map(animation => animation.finished.catch(() => {})));
     }
+    if (!guide && !document.hidden) void releaseLock?.();
     openStory(guide, keyboard || reduced.matches);
   }
   void finishArrival();

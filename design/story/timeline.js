@@ -5,6 +5,10 @@
   const headerSpace = 72;
   let fullPlayer = null;
   let tourFilm = null;
+  let pencil, soundButton, audioContext, stroke;
+  function updateSoundButton() {
+    soundButton.hidden = !running || !audioContext || audioContext.state === 'running';
+  }
   const tip = document.createElement('span');
   tip.className = 'story-tip';
   tip.setAttribute('aria-hidden','true');
@@ -66,6 +70,9 @@
 
   function stop() {
     running = false;
+    updateSoundButton();
+    stroke = null;
+    pencil?.stop();
     tip.classList.remove('is-lit');
     tourFilm = null;
     syncScrollLock();
@@ -110,11 +117,18 @@
       entries[current].append(tip);
       tip.classList.add('is-lit');
     }
-    const duration = Math.min(3600, Math.max(1100, Math.abs(endY - startY) * 4));
+    const cameraDuration = Math.min(3600, Math.max(1100, Math.abs(endY - startY) * 4));
+    const duration = thread ? cameraDuration * 2 : cameraDuration;
     let start;
     function tick(now) {
       if (!running) return;
-      start ??= now;
+      if (start === undefined) {
+        start = now;
+        if (thread) {
+          stroke = {duration, start};
+          void pencil(duration, start);
+        }
+      }
       const t = Math.min(1, (now - start) / duration);
       const fraction = t * t * (3 - 2 * t);
       if (thread) {
@@ -126,6 +140,11 @@
       window.scrollTo({top:startY + (endY - startY) * fraction, behavior:'instant'});
       if (t < 1) frame = requestAnimationFrame(tick);
       else {
+        if (thread) {
+          stroke = null;
+          pencil.stop();
+          updateSoundButton();
+        }
         tip.classList.remove('is-lit');
         showEntry(next);
       }
@@ -139,6 +158,7 @@
     generation++;
     reader.disconnect();
     running = true;
+    updateSoundButton();
     syncScrollLock();
     section.classList.add('story-running');
     button.textContent = 'Пауза';
@@ -208,6 +228,16 @@
     const template = section.querySelector('template');
     if (!template) return;
     template.replaceWith(template.content.cloneNode(true));
+    soundButton = section.querySelector('.story-enable-sound');
+    audioContext = location.protocol === 'file:' ? null : window.getCardAudioContext();
+    audioContext?.addEventListener('statechange', updateSoundButton);
+    pencil = window.prepareCardSound('pencil-line', {onBlocked: () => { if (running && stroke) soundButton.hidden = false; }});
+    soundButton.addEventListener('click', () => {
+      if (audioContext) void audioContext.resume().catch(() => {});
+      else soundButton.hidden = true;
+      if (stroke) void pencil(stroke.duration, stroke.start);
+      button.focus({preventScroll:true});
+    });
     setupFilms();
     entries = [...section.querySelectorAll('.story-entry')];
     button = section.querySelector('.story-guide');
@@ -244,6 +274,8 @@
     });
     section.addEventListener('play', event => {
       if (!running) return;
+      stroke = null;
+      pencil.stop();
       tip.classList.remove('is-lit');
       const previous = tourFilm;
       tourFilm = event.target;

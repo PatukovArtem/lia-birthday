@@ -1,4 +1,6 @@
 (() => {
+  const riseNote = window.prepareCardSound('digit-rise');
+  const settleNote = window.prepareCardSound('digit-settle');
   let reward;
   window.showQuestReward = ({instant=false,quest="song"}={}) => {
     if(reward)return reward;
@@ -50,12 +52,14 @@
     });
     try{
       // Rare celebration: a longer, one-off rise. Glow is painted once, never animated blur.
+      if (!fast && number.animate) void riseNote();
       await run(number,reduced.matches?[{opacity:0},{opacity:1}]:[
         {transform:`translateY(${innerHeight/2+150}px) scale(.95)`,opacity:0},
         {opacity:1,offset:.16},
         {transform:'translateY(0) scale(1)',opacity:1}
       ],reduced.matches?180:3300);
       number.style.opacity='1';
+      if (!document.hidden && dialog.isConnected) void settleNote();
       dialog.dataset.phase='button';link.style.visibility='visible';
       await run(link,[{opacity:0},{opacity:1}],reduced.matches?240:720);
       link.style.opacity='1';dialog.dataset.phase='ready';link.focus({preventScroll:true});
