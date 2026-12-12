@@ -8,7 +8,7 @@
   function clearProgress(time) {
     let storage;
     try { storage = window.localStorage; } catch { return; }
-    for (const item of [key, storyKey, 'lia-ideal-days-v1', 'lia-ideal-moments-v1', 'lia-dictionary-page-v1']) {
+    for (const item of [key, storyKey, 'lia-envelope-opened-v1', 'lia-ideal-days-v1', 'lia-ideal-moments-v1', 'lia-dictionary-page-v1']) {
       storage.removeItem(item);
     }
     try { storage.setItem(resetKey, String(time)); } catch {}

@@ -1,11 +1,18 @@
 (() => {
   const dialog = document.querySelector('#envelope-intro');
-  const sessionKey = 'lia-envelope-opened-v1';
+  const openedKey = 'lia-envelope-opened-v1';
   const giftArrival = location.hash.startsWith('#gift-code');
   let opened = false;
-  try { opened = sessionStorage.getItem(sessionKey) === '1'; } catch {}
+  try {
+    opened = localStorage.getItem(openedKey) === '1';
+    // Older visits may have already earned a digit before the envelope was saved permanently.
+    if (!opened) opened = Object.keys(JSON.parse(localStorage.getItem('lia-birthday-progress-v1') || '{}') || {}).length > 0;
+  } catch {}
+  if (!opened) {
+    try { opened = sessionStorage.getItem(openedKey) === '1'; } catch {}
+  }
   if (giftArrival || opened || !dialog.showModal) {
-    if (giftArrival) rememberOpening();
+    if (giftArrival || opened) rememberOpening();
     dialog.remove();
     return;
   }
@@ -33,13 +40,17 @@
   let finished = false;
 
   function rememberOpening() {
-    try { sessionStorage.setItem(sessionKey, '1'); } catch {}
+    try {
+      localStorage.setItem(openedKey, '1');
+      try { sessionStorage.removeItem(openedKey); } catch {}
+    } catch {
+      try { sessionStorage.setItem(openedKey, '1'); } catch {}
+    }
   }
 
   function finish() {
     if (finished) return;
     finished = true;
-    rememberOpening();
     dialog.close();
     dialog.remove();
     window.scrollTo({top:0,behavior:'instant'});
@@ -143,6 +154,7 @@
     dialog.querySelector('.envelope-status').textContent = taps + ' из 5';
     tapAnimation?.cancel();
     if (taps === 5) {
+      rememberOpening();
       void open(event.detail === 0).catch(finish);
     } else if (event.detail && !reduced.matches && art.animate) {
       tapAnimation = animate(art,shake(taps * 1.25),150 + (taps - 1) * 60,{easing:easeMove,fill:'none'});

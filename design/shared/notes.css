@@ -1,0 +1,206 @@
+.birthday-page .greeting {
+  position: relative;
+}
+
+.notes-trigger,
+.notes-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #983d62;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.notes-trigger {
+  position: absolute;
+  z-index: 1;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  border: 1.5px solid #b76181;
+  border-radius: 15px 12px 16px 12px;
+  background: #ffcfde;
+  box-shadow: 2px 3px 0 #e9a8bd66;
+}
+
+.notes-panel {
+  top: calc(max(14px, env(safe-area-inset-top)) + 54px);
+  right: max(16px, env(safe-area-inset-right), calc((100% - 390px) / 2 + 16px));
+  bottom: auto;
+  left: auto;
+  width: min(330px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - max(14px, env(safe-area-inset-top)) - 74px);
+  margin: 0;
+  padding: 14px;
+  overscroll-behavior: contain;
+  color: #50313d;
+  border: 1.5px solid #b76181;
+  border-radius: 22px 14px 21px 16px;
+  background: #fff7ee;
+  box-shadow: 3px 5px 0 #e4a6b766, 0 12px 30px #722c521a;
+  transform-origin: top right;
+}
+
+html:has(.notes-panel[open]) {
+  overflow: hidden;
+}
+
+.notes-panel::backdrop {
+  background: #87446527;
+}
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.notes-header h2 {
+  margin: 0 0 0 4px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.notes-close {
+  font: 28px/1 var(--font);
+  border: 1px solid #dcb0bc;
+  border-radius: 50%;
+  background: #ffe4ed;
+}
+
+.notes-panel details {
+  margin-top: 8px;
+  border: 1px solid #dfa1b5;
+  border-radius: 13px 10px 12px 9px;
+  background: #fff0ef;
+}
+
+.notes-panel summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 12px;
+  color: #793451;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.1;
+  list-style: none;
+  cursor: pointer;
+}
+
+.notes-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes-panel summary::after {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.notes-panel details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.notes-panel details p {
+  margin: 0 12px 12px;
+  padding: 10px 0 0;
+  border-top: 1px dashed #d69aaf;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.notes-countdown {
+  margin-top: 16px;
+  padding: 9px 10px 10px;
+  border: 1px dashed #d69aaf;
+  border-radius: 12px 9px 13px 10px;
+  background: #ffe8ec;
+  text-align: center;
+  color: #793451;
+}
+
+.notes-countdown p {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.meeting-clock:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.meeting-clock span {
+  padding: 4px 2px;
+  border-radius: 8px 7px 9px 6px;
+  background: #fff7ee;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.meeting-clock b {
+  display: block;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.notes-trigger:focus-visible,
+.notes-close:focus-visible,
+.notes-panel summary:focus-visible {
+  outline: 2px dashed #a5486c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes-trigger svg {
+    animation: notes-wiggle 7s var(--ease-in-out) 1.4s infinite;
+  }
+
+  .page-paused .notes-trigger svg,
+  html:has(dialog[open]) .notes-trigger svg,
+  .notes-trigger:focus-visible svg {
+    animation-play-state: paused;
+  }
+
+  .notes-panel[data-pointer] {
+    opacity: 0;
+    transform: translateY(-5px) scale(.96);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out),
+                overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+
+  .notes-panel[data-pointer][open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .notes-panel[data-pointer][open] {
+      opacity: 0;
+      transform: translateY(-5px) scale(.96);
+    }
+  }
+
+  @keyframes notes-wiggle {
+    0%, 9%, 100% { transform: none; }
+    2% { transform: rotate(-8deg); }
+    4% { transform: rotate(7deg); }
+    6% { transform: rotate(-4deg); }
+  }
+}
