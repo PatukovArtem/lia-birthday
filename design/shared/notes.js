@@ -2,7 +2,6 @@
   const trigger = document.querySelector('.notes-trigger');
   const panel = document.querySelector('.notes-panel');
   const countdown = panel.querySelector('.notes-countdown');
-  const deadline = Date.parse(countdown.dataset.meeting);
   const meetingTitle = countdown.querySelector('#meeting-title');
   const clock = countdown.querySelector('.meeting-clock');
   const digits = clock.querySelectorAll('b');
@@ -10,7 +9,7 @@
   let pressedBackdrop = false;
 
   function updateCountdown() {
-    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const remaining = Math.max(0, Math.ceil((birthdayMeetingTime - Date.now()) / 1000));
     if (remaining === 0) {
       meetingTitle.textContent = 'Время нашей встречи ♡';
       clock.hidden = true;

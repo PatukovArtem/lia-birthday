@@ -93,6 +93,9 @@
 !/design/shared/motion.css
 !/design/shared/notes.css
 !/design/shared/notes.js
+!/design/shared/video-box.js
+!/design/shared/video-box.css
+!/design/shared/video-box.mp4
 !/design/shared/sounds/
 !/design/shared/sounds/*.wav
 !/design/shared/motion.js

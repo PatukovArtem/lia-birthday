@@ -1,0 +1,216 @@
+.box-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: clip;
+  pointer-events: none;
+}
+
+html:not(.birthday-page) .box-sky { position: absolute; }
+
+.box-flight {
+  --page-width: min(100vw, 390px);
+  --travel: calc(var(--page-width) - 64px);
+  --dip: min(35vw, 138px);
+  position: absolute;
+  top: max(66px, calc(env(safe-area-inset-top) + 52px));
+  left: max(8px, calc(50% - 187px));
+  width: 48px;
+}
+
+html:not(.birthday-page) .box-flight {
+  top: 53px;
+  left: calc(50% - var(--page-width) * .17);
+  --travel: calc(var(--page-width) * .30 - 48px);
+  --dip: 18px;
+}
+
+body:has(#screen.phone) .box-flight {
+  left: calc(50% - var(--page-width) * .15);
+  --travel: calc(var(--page-width) * .60 - 48px);
+  --dip: 6px;
+}
+
+body:has(#page-number) .box-flight {
+  top: 9px;
+  left: calc(50% - var(--page-width) * .22);
+  --travel: calc(var(--page-width) * .44 - 48px);
+  --dip: 8px;
+}
+
+.box-float { position: relative; }
+
+.box-question,
+.box-cinema button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box-question svg {
+  width: 36px;
+  height: 40px;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(1px 2px 0 #af4a732e);
+}
+
+.box-question:focus-visible,
+.box-cinema button:focus-visible {
+  outline: 2px dashed #a5486c;
+  outline-offset: 2px;
+}
+
+.box-hint {
+  position: absolute;
+  top: calc(100% + 7px);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 9px 16px 11px;
+  border: 1.5px solid #bc6686;
+  border-radius: 15px 19px 13px 17px;
+  background: #fff7ee;
+  box-shadow: 2px 4px 0 #ce78964d;
+  color: #843350;
+  font: 700 22px/1.1 var(--font);
+  text-align: center;
+  transform-origin: var(--tail) -7px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms var(--ease-out), visibility 0s 180ms;
+}
+
+.box-hint::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: calc(var(--tail) - 7px);
+  width: 11px;
+  height: 11px;
+  border: solid #bc6686;
+  border-width: 1.5px 0 0 1.5px;
+  background: #fff7ee;
+  transform: rotate(45deg);
+}
+
+.show-hint .box-hint {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+html:has(dialog[open]:not(.box-cinema), .success-transition, .story-framing) .box-flight,
+.story-scroll-locked .box-flight,
+.card-leaving .box-flight {
+  display: none;
+}
+
+html:has(.box-cinema[open]) { overflow: hidden; }
+.box-cinema::backdrop { background: transparent; }
+
+.box-cinema {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #ffe4ed;
+  color: #813551;
+}
+
+.box-cinema[open] { display: grid; place-items: center; }
+.box-cinema video {
+  position: static;
+  width: min(100%, 56.25dvh);
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+}
+
+.box-cinema form {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  margin: 0;
+}
+
+.box-cinema button {
+  background: #fff5f1ed;
+  border: 1.5px solid #bd6d89;
+  color: #893559;
+  font: 700 32px/1 var(--font);
+}
+
+.box-cinema p:empty { display: none; }
+.box-cinema p:not(:empty) {
+  position: absolute;
+  margin: 0 20px;
+  padding: 8px 16px;
+  font: 700 23px/1.2 var(--font);
+  background: #fff7ee;
+  border-radius: 16px 12px;
+  pointer-events: none;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .box-flight { animation: box-cross 7s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .box-float { animation: box-bob 7s cubic-bezier(.37, 0, .63, 1) infinite; }
+  .box-question svg { transition: transform 160ms var(--ease-out); }
+  .box-question:is(:active, .is-pressed) svg { transform: skewX(-13deg) scale(1.14, .78) rotate(-6deg); }
+  .box-hint {
+    transform: translateY(-45%) scale(.91);
+    transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s 200ms;
+  }
+  .show-hint .box-hint { transform: none; transition-delay: 0s; }
+  .box-cinema[open][data-pointer] { animation: box-bloom 500ms var(--ease-in-out); }
+  .box-cinema[data-pointer] > * { animation: box-fade 250ms 300ms var(--ease-out) both; }
+  @keyframes box-cross {
+    to { transform: translateX(var(--travel)); }
+  }
+  @keyframes box-bob {
+    0%, 100% { transform: translateY(var(--dip)); }
+    32%, 68% { transform: translateY(0); }
+    50% { transform: translateY(7px); }
+  }
+  @keyframes box-bloom {
+    from { clip-path: circle(0 at var(--origin)); }
+    to { clip-path: circle(150vmax at var(--origin)); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box-question:active svg { opacity: .7; }
+  .box-cinema[open][data-pointer] { animation: box-fade 180ms var(--ease-out); }
+}
+
+@keyframes box-fade { from { opacity: 0; } }
+
+.box-float { animation-play-state: inherit; }
+.box-flight:has(.box-question:active, .box-question:focus-visible),
+.page-paused .box-flight,
+html:has(.box-cinema[open]) .box-flight,
+.box-flight.show-hint { animation-play-state: paused; }
+
+@media (hover: hover) and (pointer: fine) {
+  .box-flight:hover { animation-play-state: paused; }
+}
