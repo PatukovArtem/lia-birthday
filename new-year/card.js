@@ -42,6 +42,92 @@ const film = show.querySelector('video');
 const start = show.querySelector('.start');
 const replay = ending.querySelector('.replay');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const current = show.querySelector('.current');
+const toggle = show.querySelector('.toggle');
+const seek = show.querySelector('input');
+const count = show.querySelector('.count');
+const photoHeights = [
+  1280, 960, 960, 960, 1280, 960, 960, 960, 1280, 960, 960, 540,
+  540, 404, 540, 540, 540, 1280, 540, 540, 540, 540, 1280, 540,
+  960, 540, 540, 540, 960, 960, 1280, 540, 960, 404, 960, 1280,
+  404, 404, 404, 1280, 1280, 1280, 1280, 960, 1280, 960, 960, 960,
+  540, 1280, 540, 960, 960, 1280, 960, 540, 960, 1280, 540, 960,
+  1280, 960, 960, 1280, 960, 960, 960, 960, 1280, 960, 960, 960,
+  1280, 960, 960, 540, 540, 1280, 540, 404, 404, 404, 1280, 404,
+  404, 404, 1280, 404, 404, 404, 960, 1280, 960, 960, 960, 1280,
+  960, 960, 960, 960, 1280, 540, 540, 960, 1280, 1280, 1280, 1280,
+  1280, 1280, 1280, 1280, 540, 540, 1280, 540, 540, 540, 404, 540,
+  540, 540, 540, 540
+];
+film.defaultPlaybackRate = 1.2;
+film.playbackRate = film.defaultPlaybackRate;
+seek.max = photoHeights.length - 1;
+count.textContent = '1 / ' + photoHeights.length;
+film.setAttribute('aria-label', 'Наша осень — ' + photoHeights.length + ' момента');
+const prints = Array.from({length: 3}, () => {
+  const print = document.createElement('figure');
+  print.hidden = true;
+  print.setAttribute('aria-hidden', 'true');
+  print.append(document.createElement('canvas'));
+  current.before(print);
+  return print;
+});
+let last = -1;
+
+function displayPrint(time) {
+  const index = Math.min(Math.floor(time + .001), photoHeights.length - 1);
+  if (index === last || film.readyState < 2) return;
+  if (last !== index - 1) prints.forEach(print => { print.hidden = true; });
+  const next = prints.pop();
+  next.hidden = true;
+  prints.unshift(next);
+  if (index === last + 1 && last !== -1) {
+    prints[1].className = 'print previous';
+    prints[1].hidden = false;
+    prints[2].className = 'print older';
+  }
+  const canvas = next.firstElementChild;
+  const height = photoHeights[index];
+  canvas.width = film.videoWidth;
+  canvas.height = height;
+  canvas.getContext('2d').drawImage(film, 0, -Math.floor((film.videoHeight - height) / 4) * 2);
+  const ratio = String(canvas.width / height);
+  current.style.setProperty('--ratio', ratio);
+  next.style.setProperty('--ratio', ratio);
+  current.style.setProperty('--tilt', ['-4deg','3deg','-2deg','5deg'][index % 4]);
+  current.style.setProperty('--shift', index % 2 ? '3%' : '-3%');
+  current.style.setProperty('--lift', index % 2 ? '4%' : '-3%');
+  if (!reduced.matches && !film.paused) {
+    const pose = getComputedStyle(current).transform;
+    current.animate([
+      {transform: pose + ' translateY(-10%) scale(1.05)', opacity: .25},
+      {transform: pose, opacity: 1}
+    ], {duration: 230, easing: 'cubic-bezier(.23,1,.32,1)'});
+  }
+  last = index;
+  seek.value = index;
+  count.textContent = (index + 1) + ' / ' + photoHeights.length;
+}
+
+if (film.requestVideoFrameCallback) {
+  function onFrame(now, frame) {
+    displayPrint(frame.mediaTime);
+    film.requestVideoFrameCallback(onFrame);
+  }
+  film.requestVideoFrameCallback(onFrame);
+} else {
+  film.addEventListener('timeupdate', () => displayPrint(film.currentTime));
+}
+film.addEventListener('loadeddata', () => displayPrint(film.currentTime));
+film.addEventListener('seeked', () => displayPrint(film.currentTime));
+seek.addEventListener('input', () => { film.currentTime = Number(seek.value); });
+toggle.addEventListener('click', () => film.paused ? play() : film.pause());
+function syncToggle() {
+  toggle.classList.toggle('playing', !film.paused);
+  toggle.setAttribute('aria-label', film.paused ? 'Продолжить' : 'Пауза');
+}
+film.addEventListener('play', syncToggle);
+film.addEventListener('pause', syncToggle);
 
 function write(svg, lines, delay, speed) {
   svg.replaceChildren();
@@ -77,7 +163,7 @@ function write(svg, lines, delay, speed) {
 }
 
 function buildHeart() {
-  const rows = [8,12,14,16,16,16,14,12,10,8,6,4,2];
+  const rows = [8,12,14,15,16,15,13,11,8,6,4,2];
   let index = 0;
   rows.forEach((count, row) => {
     const gap = [4,2,.5][row] || 0;
@@ -85,12 +171,12 @@ function buildHeart() {
       const tile = document.createElement('span');
       const left = (16-count)/2 + column + (column < count/2 ? -gap/2 : gap/2);
       tile.style.left = left * 100/16 + '%';
-      tile.style.top = row * 100/13 + '%';
+      tile.style.top = row * 100/rows.length + '%';
       tile.style.backgroundPosition = `${index%12 * 100/11}% ${Math.floor(index/12) * 100/11}%`;
       tile.style.setProperty('--from-x', (7.5-left)*100 + '%');
-      tile.style.setProperty('--from-y', (6-row)*100 + '%');
+      tile.style.setProperty('--from-y', ((rows.length-1)/2-row)*100 + '%');
       tile.style.setProperty('--angle', (index*47%90-45) + 'deg');
-      tile.style.setProperty('--delay', (index*37%138)*10 + 'ms');
+      tile.style.setProperty('--delay', (index*37%photoHeights.length)*10 + 'ms');
       heart.append(tile);
       index++;
     }
@@ -134,7 +220,7 @@ replay.addEventListener('click', () => {
 
 buildHeart();
 const collage = new Image();
-collage.src = 'memories.jpg';
+collage.src = 'memories.jpg?v=124';
 const written = write(opening.querySelector('.ink'), [
   ['Лиенька,', 4, 1.68, true],
   ['моя любимая!', 58, 1.55, true],

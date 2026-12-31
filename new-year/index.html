@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff0e8">
   <title>С Новым годом, Лиенька! ♡</title>
-  <link rel="stylesheet" href="card.css">
-  <script defer src="card.js"></script>
+  <link rel="stylesheet" href="card.css?v=124">
+  <script defer src="card.js?v=124"></script>
 </head>
 <body>
   <main>
@@ -54,7 +54,21 @@
       <svg class="ink" viewBox="0 0 360 328" aria-hidden="true"></svg>
     </section>
     <section class="show" hidden>
-      <video src="autumn.mp4" preload="auto" muted playsinline controls aria-label="Наша осень — 138 моментов"></video>
+      <div class="stack">
+        <figure class="print current">
+          <video src="autumn.mp4?v=124" preload="auto" muted playsinline aria-label="Наша осень"></video>
+        </figure>
+      </div>
+      <div class="controls">
+        <button class="toggle" aria-label="Продолжить">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path class="play-icon" d="M5 3Q5 1 7 2L17 9Q18 10 17 11L7 18Q5 19 5 17Z"/>
+            <path class="pause-icon" d="M4 3H8V17H4ZM12 3H16V17H12Z"/>
+          </svg>
+        </button>
+        <input type="range" min="0" value="0" aria-label="Выбрать момент">
+        <span class="count"></span>
+      </div>
       <button class="start" hidden>Смотреть ♡</button>
     </section>
     <section class="ending" hidden>
