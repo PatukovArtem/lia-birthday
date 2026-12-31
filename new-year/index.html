@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0e8">
+  <title>С Новым годом, Лиенька! ♡</title>
+  <link rel="stylesheet" href="card.css">
+  <script defer src="card.js"></script>
+</head>
+<body>
+  <main>
+    <svg class="winter" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <g id="twig" fill="none" stroke-linecap="round">
+          <path d="M0 0Q35 8 87 2" stroke="#987860" stroke-width="2"/>
+          <path d="M5 0L28 -20M9 1L41 -14M22 3L50 -21M30 4L57 -12M43 4L71 -15M58 4L87 -6M72 3L96 0M5 0L32 23M13 1L45 18M25 3L51 25M32 4L64 17M47 4L76 20M58 3L87 12M72 4L94 7" stroke="#5b857a" stroke-width="3"/>
+          <path d="M4 0L32 -13M17 3L47 -8M36 4L62 -7M51 4L81 -4M22 3L53 11M5 0L35 13M37 5L71 10M62 4L89 8" stroke="#8eb39e" stroke-width="3"/>
+        </g>
+        <g id="branch">
+          <path d="M-5 0Q61 44 156 54" stroke="#987860" stroke-width="4" fill="none"/>
+          <use href="#twig" transform="translate(-12 4) rotate(71) scale(1.25)"/>
+          <use href="#twig" transform="translate(0 6) rotate(47) scale(1.1)"/>
+          <use href="#twig" transform="translate(17 18) rotate(-17) scale(1.3)"/>
+          <use href="#twig" transform="translate(48 29) rotate(41) scale(.96)"/>
+          <use href="#twig" transform="translate(52 30) rotate(-10) scale(1.24)"/>
+          <use href="#twig" transform="translate(83 40) rotate(18) scale(1.16)"/>
+          <g fill="#e86083" stroke="#a0455d" stroke-width="1.2">
+            <circle cx="45" cy="50" r="7"/><circle cx="54" cy="39" r="7"/><circle cx="60" cy="51" r="6"/>
+          </g>
+          <path d="M41 49l2 -3M51 38l2 -2M57 50l2 -2" stroke="#ffd9cd" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="star" fill="#edb353">
+          <path d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/>
+        </g>
+      </defs>
+      <use href="#branch" transform="translate(403 -19) scale(-1 1) rotate(-4)"/>
+      <use href="#branch" transform="translate(-10 820) scale(1 -1) rotate(-8)"/>
+      <g fill="none" stroke="#b37c4a" stroke-width="1.4">
+        <path d="M277 34L277 74M353 68L353 118"/>
+        <rect x="272" y="71" width="10" height="9" rx="3" fill="#ffd688"/>
+        <circle cx="277" cy="94" r="16" stroke="#a7536e" fill="#fa92ac"/>
+        <path d="M266 90q2 -6 8 -7" stroke="#ffe8df" stroke-width="3" stroke-linecap="round"/>
+        <path d="M262 99q15 6 30 -1" stroke="#fff1d2" stroke-width="3"/>
+      </g>
+      <use href="#star" transform="translate(353 130) scale(1.7)"/>
+      <use href="#star" x="42" y="158"/><use href="#star" x="69" y="126"/>
+      <use href="#star" x="321" y="699"/><use href="#star" x="358" y="666"/>
+      <use href="#star" x="57" y="658"/><use href="#star" x="226" y="747"/>
+    </svg>
+    <a class="home" href="../" aria-label="Love is… Вернуться на главную">Love is…<sup>♥</sup></a>
+    <section class="opening">
+      <h1>Лиенька, моя любимая! За эту осень я испытал огромное количество эмоций. Спасибо тебе огромное!</h1>
+      <svg class="ink" viewBox="0 0 360 328" aria-hidden="true"></svg>
+    </section>
+    <section class="show" hidden>
+      <video src="autumn.mp4" preload="auto" muted playsinline controls aria-label="Наша осень — 138 моментов"></video>
+      <button class="start" hidden>Смотреть ♡</button>
+    </section>
+    <section class="ending" hidden>
+      <h2>С Новым годом, любимая!</h2>
+      <svg class="ink" viewBox="0 0 360 124" aria-hidden="true"></svg>
+      <div class="heart" role="img" aria-label="Сердце из наших воспоминаний"></div>
+      <button class="replay">Посмотреть ещё раз ♡</button>
+    </section>
+  </main>
+</body>
+</html>
